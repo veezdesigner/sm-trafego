@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análise de Perfil Gratuita · Veez Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #1a1520;
+    color: #f0eaf5;
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: linear-gradient(160deg, #2d2040 0%, #1a1520 60%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(150,100,200,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 32px 48px;
+    position: relative;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(160,120,210,0.18);
+    border: 1px solid rgba(160,120,210,0.35);
+    color: #c9a8f0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 7vw, 62px);
+    font-weight: 400;
+    line-height: 1.08;
+    color: #f5f0fa;
+    margin-bottom: 8px;
+  }
+  .hero h1 em { font-style: italic; color: #c9a8f0; }
+  .hero-subtitle {
+    font-size: 17px;
+    font-weight: 300;
+    color: #b8a8cc;
+    line-height: 1.65;
+    max-width: 520px;
+    margin: 22px 0 0;
+  }
+  .hero-subtitle strong { color: #e8dcf8; font-weight: 500; }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(160,120,210,0.4), transparent);
+  }
+
+  .pain-section { background: #201830; padding: 48px 32px; }
+  .pain-inner { max-width: 700px; margin: 0 auto; }
+  .pain-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 3.5vw, 26px);
+    font-style: italic;
+    color: #e8dcf8;
+    line-height: 1.5;
+    border-left: 3px solid #9b6fd4;
+    padding-left: 24px;
+    margin-bottom: 28px;
+  }
+  .pain-body { font-size: 15px; color: #b8a8cc; line-height: 1.7; }
+  .pain-body strong { color: #e8dcf8; font-weight: 500; }
+  .highlight-block {
+    background: rgba(155,111,212,0.12);
+    border: 1px solid rgba(155,111,212,0.25);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(17px, 3vw, 22px);
+    font-style: italic;
+    color: #c9a8f0;
+    text-align: center;
+  }
+
+  .form-section { background: #1a1520; padding: 56px 32px 72px; }
+  .form-inner { max-width: 560px; margin: 0 auto; }
+  .form-header { text-align: center; margin-bottom: 40px; }
+  .form-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 400;
+    color: #f5f0fa;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .form-header h2 em { font-style: italic; color: #c9a8f0; }
+  .form-header p { font-size: 15px; color: #9a8aac; line-height: 1.6; }
+
+  .form-card {
+    background: #201830;
+    border: 1px solid rgba(160,120,210,0.2);
+    border-radius: 20px;
+    padding: 40px 36px;
+  }
+
+  .field { margin-bottom: 24px; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #b8a8cc;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .field input {
+    width: 100%;
+    background: #2d2040;
+    border: 1px solid rgba(160,120,210,0.25);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: #f0eaf5;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+  .field input::placeholder { color: #5a4e6a; }
+  .field input:focus {
+    border-color: rgba(160,120,210,0.6);
+    box-shadow: 0 0 0 3px rgba(155,111,212,0.12);
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #9b6fd4 0%, #7b4fb8 100%);
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    padding: 18px 24px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.2s, transform 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); opacity: 1; }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .trust-row {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: #7a6a8a;
+  }
+  .trust-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #9b6fd4;
+    flex-shrink: 0;
+  }
+
+  .error-msg {
+    font-size: 13px;
+    color: #e07070;
+    margin-top: 16px;
+    text-align: center;
+    display: none;
+  }
+
+  .success-state { display: none; text-align: center; padding: 48px 24px; }
+  .success-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(155,111,212,0.15);
+    border: 1px solid rgba(155,111,212,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 24px;
+    color: #c9a8f0;
+  }
+  .success-state h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: #f5f0fa;
+    margin-bottom: 10px;
+  }
+  .success-state p { font-size: 15px; color: #9a8aac; line-height: 1.6; }
+
+  .footer-bar {
+    background: #130f1a;
+    text-align: center;
+    padding: 20px 24px;
+    font-size: 12px;
+    color: #4a3e5a;
+    letter-spacing: 0.03em;
+  }
+  .footer-bar span { color: #7a6a8a; }
+
+  @media (max-width: 480px) {
+    .hero-inner { padding: 40px 20px 36px; }
+    .pain-section { padding: 36px 20px; }
+    .form-section { padding: 40px 20px 56px; }
+    .form-card { padding: 28px 20px; }
+    .trust-row { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="badge">Análise Gratuita de Perfil</div>
+    <h1>Social<br><em>Media</em></h1>
+    <p class="hero-subtitle">
+      Hoje, antes de contratar, as pessoas analisam seu Instagram —
+      e em segundos decidem <strong>se você parece profissional... ou descartável.</strong>
+      Posts sem identidade, visual fraco ou perfil desorganizado custam caro.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="pain-section">
+  <div class="pain-inner">
+    <p class="pain-quote">"Quem não transmite valor no digital, perde espaço."</p>
+    <p class="pain-body">
+      Não basta ser bom. <strong>Seu perfil precisa parecer no nível que você quer cobrar.</strong>
+      Uma análise honesta revela exatamente o que faz seu Instagram perder
+      autoridade, atenção e — principalmente — <strong>clientes</strong>.
+    </p>
+    <div class="highlight-block">Você só precisa de 30 minutos.</div>
+  </div>
+</section>
+
+<section class="form-section">
+  <div class="form-inner">
+    <div class="form-header">
+      <h2>Quero minha<br><em>análise gratuita</em></h2>
+      <p>Preencha abaixo e entraremos em contato para agendar.</p>
+    </div>
+
+    <div class="form-card">
+      <div id="form-content">
+        <div class="field">
+          <label>Nome completo</label>
+          <input type="text" id="nome" placeholder="Como você se chama?" autocomplete="name">
+        </div>
+        <div class="field">
+          <label>WhatsApp / Telefone</label>
+          <input type="tel" id="telefone" placeholder="(00) 00000-0000" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label>@ do Instagram</label>
+          <input type="text" id="instagram" placeholder="@seuperfil" autocomplete="off">
+        </div>
+        <button class="submit-btn" id="submit-btn" onclick="handleSubmit()">
+          Quero minha análise gratuita →
+        </button>
+        <div class="error-msg" id="error-msg">Preencha todos os campos para continuar.</div>
+        <div class="trust-row">
+          <div class="trust-item"><div class="trust-dot"></div>100% gratuito</div>
+          <div class="trust-item"><div class="trust-dot"></div>Sem compromisso</div>
+          <div class="trust-item"><div class="trust-dot"></div>Resposta em 24h</div>
+        </div>
+      </div>
+
+      <div class="success-state" id="success-state">
+        <div class="success-icon">✓</div>
+        <h3>Recebemos seu pedido!</h3>
+        <p>Em até 24 horas entraremos em contato pelo WhatsApp informado para agendar sua análise de perfil gratuita.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-bar">
+  <span>@veez.design</span> · Todos os direitos reservados
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyhdwkpkXlH7jSDhsRuy5V2gqsxoXXdkCD8epQIlDl-MF3p2QgoaqRYZMocpJgFjbkN/exec';
+
+  async function handleSubmit() {
+    const nome = document.getElementById('nome').value.trim();
+    const telefone = document.getElementById('telefone').value.trim();
+    const instagram = document.getElementById('instagram').value.trim();
+    const errorMsg = document.getElementById('error-msg');
+    const btn = document.getElementById('submit-btn');
+
+    errorMsg.style.display = 'none';
+
+    if (!nome || !telefone || !instagram) {
+      ['nome', 'telefone', 'instagram'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.style.borderColor = 'rgba(220,80,80,0.6)';
+          el.style.boxShadow = '0 0 0 3px rgba(220,80,80,0.1)';
+          setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 2000);
+        }
+      });
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    const instaFormatted = instagram.startsWith('@') ? instagram : '@' + instagram;
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome, telefone, instagram: instaFormatted })
+      });
+      document.getElementById('form-content').style.display = 'none';
+      document.getElementById('success-state').style.display = 'block';
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Quero minha análise gratuita →';
+      errorMsg.textContent = 'Erro ao enviar. Tente novamente.';
+      errorMsg.style.display = 'block';
+    }
+  }
+</script>
+
+</body>
+</html>
